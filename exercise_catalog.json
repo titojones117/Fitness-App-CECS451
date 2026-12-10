@@ -177,5 +177,211 @@
       "dumbbells"
     ],
     "reps_per_side": true
+  },
+  {
+    "id": "machine_seated_leg_press",
+    "name": "Seated Leg Press",
+    "muscle_groups": [
+      "quadriceps",
+      "glutes"
+    ],
+    "equipment": [
+      "gym_machines"
+    ],
+    "reps_per_side": false
+  },
+  {
+    "id": "machine_leg_extension",
+    "name": "Machine Leg Extension",
+    "muscle_groups": [
+      "quadriceps"
+    ],
+    "equipment": [
+      "gym_machines"
+    ],
+    "reps_per_side": false
+  },
+  {
+    "id": "machine_seated_leg_curl",
+    "name": "Seated Machine Leg Curl",
+    "muscle_groups": [
+      "hamstrings"
+    ],
+    "equipment": [
+      "gym_machines"
+    ],
+    "reps_per_side": false
+  },
+  {
+    "id": "machine_calf_press",
+    "name": "Machine Calf Press",
+    "muscle_groups": [
+      "calves"
+    ],
+    "equipment": [
+      "gym_machines"
+    ],
+    "reps_per_side": false
+  },
+  {
+    "id": "machine_seated_hip_abduction",
+    "name": "Seated Machine Hip Abduction",
+    "muscle_groups": [
+      "glutes"
+    ],
+    "equipment": [
+      "gym_machines"
+    ],
+    "reps_per_side": false
+  },
+  {
+    "id": "machine_chest_press",
+    "name": "Seated Machine Chest Press",
+    "muscle_groups": [
+      "chest",
+      "triceps"
+    ],
+    "equipment": [
+      "gym_machines"
+    ],
+    "reps_per_side": false
+  },
+  {
+    "id": "machine_shoulder_press",
+    "name": "Seated Machine Shoulder Press",
+    "muscle_groups": [
+      "shoulders",
+      "triceps"
+    ],
+    "equipment": [
+      "gym_machines"
+    ],
+    "reps_per_side": false
+  },
+  {
+    "id": "machine_lat_pulldown",
+    "name": "Seated Lat Pulldown",
+    "muscle_groups": [
+      "upper_back",
+      "biceps"
+    ],
+    "equipment": [
+      "gym_machines"
+    ],
+    "reps_per_side": false
+  },
+  {
+    "id": "machine_seated_row",
+    "name": "Seated Machine Row",
+    "muscle_groups": [
+      "upper_back",
+      "biceps"
+    ],
+    "equipment": [
+      "gym_machines"
+    ],
+    "reps_per_side": false
+  },
+  {
+    "id": "machine_pec_deck_fly",
+    "name": "Pec Deck Chest Fly",
+    "muscle_groups": [
+      "chest"
+    ],
+    "equipment": [
+      "gym_machines"
+    ],
+    "reps_per_side": false
+  },
+  {
+    "id": "machine_reverse_pec_deck_fly",
+    "name": "Reverse Pec Deck Fly",
+    "muscle_groups": [
+      "shoulders",
+      "upper_back"
+    ],
+    "equipment": [
+      "gym_machines"
+    ],
+    "reps_per_side": false
+  },
+  {
+    "id": "machine_abdominal_crunch",
+    "name": "Machine Abdominal Crunch",
+    "muscle_groups": [
+      "abdominals"
+    ],
+    "equipment": [
+      "gym_machines"
+    ],
+    "reps_per_side": false
+  },
+  {
+    "id": "cable_standing_biceps_curl",
+    "name": "Standing Cable Biceps Curl",
+    "muscle_groups": [
+      "biceps"
+    ],
+    "equipment": [
+      "gym_machines"
+    ],
+    "reps_per_side": false
+  },
+  {
+    "id": "cable_triceps_pushdown",
+    "name": "Cable Triceps Pushdown",
+    "muscle_groups": [
+      "triceps"
+    ],
+    "equipment": [
+      "gym_machines"
+    ],
+    "reps_per_side": false
+  },
+  {
+    "id": "cable_rope_face_pull",
+    "name": "Cable Rope Face Pull",
+    "muscle_groups": [
+      "shoulders",
+      "upper_back"
+    ],
+    "equipment": [
+      "gym_machines"
+    ],
+    "reps_per_side": false
+  },
+  {
+    "id": "cable_single_arm_lateral_raise",
+    "name": "Single-Arm Cable Lateral Raise",
+    "muscle_groups": [
+      "shoulders"
+    ],
+    "equipment": [
+      "gym_machines"
+    ],
+    "reps_per_side": true
+  },
+  {
+    "id": "cable_standing_pallof_press",
+    "name": "Standing Cable Pallof Press",
+    "muscle_groups": [
+      "abdominals"
+    ],
+    "equipment": [
+      "gym_machines"
+    ],
+    "reps_per_side": true
+  },
+  {
+    "id": "cable_pull_through",
+    "name": "Cable Pull-Through",
+    "muscle_groups": [
+      "glutes",
+      "hamstrings"
+    ],
+    "equipment": [
+      "gym_machines"
+    ],
+    "reps_per_side": false
   }
 ]

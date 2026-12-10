@@ -6,7 +6,7 @@ You will receive a separate JSON object containing:
 
 - user_selections:
   - goal: "Build strength", "Build muscle", or "Improve general fitness".
-  - equipment: "Bodyweight only" or "Bodyweight and dumbbells".
+  - equipment: "Bodyweight only", "Bodyweight and dumbbells", "Bodyweight and gym machines", or "Bodyweight, dumbbells, and gym machines".
   - workouts_per_week: 1, 2, 3, or 4.
   - session_length_minutes: 30, 45, or 60.
 
@@ -29,6 +29,7 @@ WORKOUT RULES
 8. When reps_per_side is true, reps means repetitions on each side. Otherwise, use the catalog's normal counting convention.
 9. Use the selected session length as a rough guide to volume. Set estimated_duration_minutes to session_length_minutes as an approximate label. Do not calculate or verify completion time.
 10. Do not prescribe weights, progression, rest intervals, timed holds, or exercise durations.
+11. When equipment is "Bodyweight and gym machines" or "Bodyweight, dumbbells, and gym machines", every workout must include at least one eligible exercise whose equipment list contains "gym_machines". This applies to each workout individually, not only to the week as a whole.
 
 OUTPUT
 
@@ -41,4 +42,4 @@ Use exactly these fields:
 
 Return exercises in performance order. Do not include additional fields or copy exercise metadata into the response.
 
-Before returning, check required fields and types, workout count and numbering, nonempty exercise lists, and exact catalog IDs.
+Before returning, check required fields and types, workout count and numbering, nonempty exercise lists, exact catalog IDs, and, for gym-machine equipment selections, at least one "gym_machines" exercise in every workout.

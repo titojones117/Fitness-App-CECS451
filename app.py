@@ -12,6 +12,21 @@ EXERCISE_CATALOG_PATH = Path(__file__).with_name("exercise_catalog.json")
 GEMINI_INSTRUCTIONS_PATH = Path(__file__).with_name("gemini_instructions.txt")
 RESPONSE_SCHEMA_PATH = Path(__file__).with_name("workout_response_schema.json")
 
+EQUIPMENT_OPTIONS = {
+    "Bodyweight only": set(),
+    "Bodyweight and dumbbells": {"dumbbells"},
+    "Bodyweight and gym machines": {"gym_machines"},
+    "Bodyweight, dumbbells, and gym machines": {"dumbbells", "gym_machines"},
+}
+MACHINE_EQUIPMENT_SELECTIONS = {
+    label for label, tags in EQUIPMENT_OPTIONS.items() if "gym_machines" in tags
+}
+MAX_GENERATION_ATTEMPTS = 2
+
+
+class PlanRequirementError(ValueError):
+    """Gemini returned a valid plan that breaks a selection-specific requirement."""
+
 
 def load_onboarding_config():
     with CONFIG_PATH.open(encoding="utf-8") as config_file:
@@ -38,10 +53,7 @@ def load_exercise_catalog():
 
 
 def filter_eligible_exercises(exercise_catalog, equipment_selection):
-    allowed_equipment = {
-        "Bodyweight only": set(),
-        "Bodyweight and dumbbells": {"dumbbells"},
-    }.get(equipment_selection)
+    allowed_equipment = EQUIPMENT_OPTIONS.get(equipment_selection)
     if allowed_equipment is None:
         raise ValueError("The selected equipment is not supported.")
     return [
@@ -115,14 +127,32 @@ def generate_workout_plan(prepared_request):
     plan = json.loads(raw_response)
     jsonschema.validate(instance=plan, schema=prepared_request["response_schema"])
 
-    eligible_ids = {
-        exercise["id"] for exercise in prepared_request["input"]["eligible_exercises"]
-    }
+    eligible_exercises = prepared_request["input"]["eligible_exercises"]
+    eligible_ids = {exercise["id"] for exercise in eligible_exercises}
     for workout in plan["workouts"]:
         workout["exercises"] = [
             exercise for exercise in workout["exercises"]
             if exercise["exercise_id"] in eligible_ids
         ]
+
+    # Checked before empty workouts are dropped, so an emptied workout fails the attempt.
+    user_selections = prepared_request["input"]["user_selections"]
+    if user_selections["equipment"] in MACHINE_EQUIPMENT_SELECTIONS:
+        if len(plan["workouts"]) != user_selections["workouts_per_week"]:
+            raise PlanRequirementError("Gemini returned the wrong number of workouts.")
+        machine_ids = {
+            exercise["id"] for exercise in eligible_exercises
+            if "gym_machines" in exercise["equipment"]
+        }
+        for workout in plan["workouts"]:
+            if not any(
+                exercise["exercise_id"] in machine_ids
+                for exercise in workout["exercises"]
+            ):
+                raise PlanRequirementError(
+                    "A workout is missing an eligible gym-machine exercise."
+                )
+
     plan["workouts"] = [workout for workout in plan["workouts"] if workout["exercises"]]
     if not plan["workouts"]:
         raise ValueError("Gemini returned no usable workouts.")
@@ -229,12 +259,30 @@ if submitted:
                 st.session_state.onboarding_data = onboarding_data
                 st.session_state.eligible_exercises = eligible_exercises
                 st.session_state.prepared_request = prepared_request
+                attempts = (
+                    MAX_GENERATION_ATTEMPTS
+                    if onboarding_data["equipment"] in MACHINE_EQUIPMENT_SELECTIONS
+                    else 1
+                )
                 try:
                     with st.spinner("Generating your workout plan..."):
-                        generation_result = generate_workout_plan(prepared_request)
+                        for attempt in range(1, attempts + 1):
+                            try:
+                                generation_result = generate_workout_plan(prepared_request)
+                            except PlanRequirementError:
+                                if attempt == attempts:
+                                    raise
+                            else:
+                                break
                         generation_result["display_workouts"] = resolve_workout_display(
                             generation_result["plan"], eligible_exercises
                         )
+                except PlanRequirementError:
+                    st.error(
+                        "Gemini could not produce a plan with a gym-machine exercise in "
+                        "every workout and the requested number of workouts. "
+                        "Any previous plan is still shown below. Please try again."
+                    )
                 except (ValueError, jsonschema.ValidationError, jsonschema.SchemaError):
                     st.error(
                         "Gemini did not return a usable workout plan. Please try again."
